@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avfetisova.ru/sitemap.xml
