@@ -42,11 +42,10 @@
     sound: 'ny-math-quest-v2-sound',
     name: 'ny-math-quest-v2-name'
   };
-  const KIND_LABEL = { test: 'Тестовая', written: 'Письменная', oral: 'Устная' };
   const KIND_GUIDE = {
-    test: 'Выбери ответ или впиши число в поле — и нажми «Проверить».',
+    test: 'Выбери ответ или впиши его в поле — и нажми «Проверить».',
     written: 'Реши задачу в тетради, а ответ впиши в поле.',
-    oral: 'Это устная задача: выбери вариант или коротко запиши ответ.'
+    oral: 'Выбери подходящий вариант или коротко запиши ответ.'
   };
   const LETTERS = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ';
   const PRAISE = IS_DECORATE ? [
@@ -158,7 +157,6 @@
     guideText: $('#guide-text'),
 
     stationChip: $('#station-chip'),
-    kindChip: $('#kind-chip'),
     topicChip: $('#topic-chip'),
     taskCard: $('#task-card'),
     taskTitle: $('#task-title'),
@@ -663,8 +661,7 @@
     const task = state.tasks ? state.tasks[state.index] : null;
     if (el.taskPos) el.taskPos.textContent = 'Задача ' + (state.index + 1) + ' из ' + total;
     if (el.progressNote) {
-      const kindText = task ? (KIND_LABEL[task.kind] || 'Задача') : '';
-      el.progressNote.textContent = task && task.topic ? kindText + ' · ' + task.topic : kindText;
+      el.progressNote.textContent = task && task.topic ? task.topic : '';
     }
     if (el.scoreValue) el.scoreValue.textContent = String(state.totalScore);
     if (el.scoreMax) el.scoreMax.textContent = '/ ' + maxScore();
@@ -875,7 +872,6 @@
     el.taskHeading.innerHTML = task.prompt || '';
 
     if (el.stationChip) el.stationChip.textContent = 'Задача ' + (state.index + 1) + ' из ' + state.tasks.length;
-    if (el.kindChip) el.kindChip.textContent = KIND_LABEL[task.kind] || 'Задача';
     if (el.topicChip) {
       el.topicChip.textContent = task.topic || '';
       el.topicChip.hidden = !task.topic;

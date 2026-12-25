@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Разряди ёлку — новогодняя математическая игра после 7 января</title>
-  <meta name="description" content="«Разряди ёлку» — новогодняя математическая игра после 7 января: два уровня, лёгкий и сложный, по 20 задач. За каждое верное решение игрушка снимается с ёлки и улетает в коробку. Тестовые, письменные и устные задачи, подсказки и разбор.">
+  <meta name="description" content="«Разряди ёлку» — новогодняя математическая игра после 7 января: два уровня, лёгкий и сложный, по 20 задач. За каждое верное решение игрушка снимается с ёлки и улетает в коробку. Подсказки и подробный разбор.">
   <meta name="theme-color" content="#0b1e3f">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,7 +158,7 @@
             </div>
 
             <ul class="hero-facts" aria-label="Что ждёт в игре">
-              <li><span aria-hidden="true">🧩</span><div><b>20 новых задач</b><small>10 тестовых, 5 письменных и 5 устных</small></div></li>
+              <li><span aria-hidden="true">🧩</span><div><b>20 новых задач</b><small>в каждом уровне — лёгком и сложном</small></div></li>
               <li><span aria-hidden="true">📦</span><div><b>Игрушка в коробку</b><small>за решение, даже с подсказкой</small></div></li>
               <li><span aria-hidden="true">💡</span><div><b>Подсказки и разбор</b><small>у каждой задачи есть объяснение</small></div></li>
               <li><span aria-hidden="true">✍️</span><div><b>Разные ответы</b><small>число, выбор варианта, словесный ответ</small></div></li>
@@ -224,7 +224,7 @@
           <div class="hud-progress">
             <div class="hud-progress-top">
               <b id="task-pos">Задача 1 из 20</b>
-              <span class="hud-progress-note" id="progress-note">Тестовая</span>
+              <span class="hud-progress-note" id="progress-note"></span>
             </div>
             <div class="hud-bar" id="hud-bar" aria-hidden="true"></div>
           </div>
@@ -258,7 +258,6 @@
             <article class="task-card" id="task-card">
               <div class="station-bar">
                 <span class="chip chip-station" id="station-chip">Задача 1 из 20</span>
-                <span class="chip chip-kind" id="kind-chip">Тестовая</span>
                 <span class="chip chip-topic" id="topic-chip"></span>
               </div>
               <h2 class="task-title" id="task-title" tabindex="-1"></h2>
