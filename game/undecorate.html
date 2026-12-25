@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разряди ёлку — новогодняя математическая игра после 7 января</title>
+  <meta name="description" content="«Разряди ёлку» — новогодняя математическая игра после 7 января: два уровня, лёгкий и сложный, по 20 задач. За каждое верное решение игрушка снимается с ёлки и улетает в коробку. Тестовые, письменные и устные задачи, подсказки и разбор.">
+  <meta name="theme-color" content="#0b1e3f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/game-v2.css">
+</head>
+<body data-screen="start">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <!-- ============================ СТАРТ ============================ -->
+    <section id="screen-start" class="screen screen-start" aria-labelledby="game-title">
+      <div class="start-shell">
+        <header class="site-top">
+          <a class="brand" href="https://avfetisova.ru" target="_blank" rel="noopener">
+            <span class="brand-mark" aria-hidden="true">Ф</span>
+            <span class="brand-text">
+              <b>Математика с Александрой Фетисовой</b>
+              <small>Новогодние игры и олимпиадные задачи</small>
+            </span>
+          </a>
+          <nav class="game-switch" aria-label="Новогодние игры">
+            <a class="switch-link" href="index.html" data-game="decorate">
+              <b>Наряди ёлку</b><small>до 7 января</small>
+            </a>
+            <a class="switch-link is-current" href="undecorate.html" aria-current="page" data-game="undecorate">
+              <b>Разряди ёлку</b><small>после 7 января</small>
+            </a>
+          </nav>
+        </header>
+
+        <div class="garland" aria-hidden="true">
+          <svg viewBox="0 0 1000 58" preserveAspectRatio="none">
+            <path d="M 0 10 Q 15 14 30 18 Q 68 24 105 28 Q 148 33 190 37 Q 235 41 280 44 Q 325 47 370 49 Q 415 51 460 52 L 540 52 Q 585 51 630 49 Q 675 47 720 44 Q 765 41 810 37 Q 852 33 895 28 Q 932 24 970 18 Q 985 14 1000 10"
+                  fill="none" stroke="#fde68a" stroke-opacity=".4" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <i style="left:3%;top:18px;--c:#f87171;--d:0s"></i>
+          <i style="left:10.5%;top:28px;--c:#fde68a;--d:.2s"></i>
+          <i style="left:19%;top:37px;--c:#7dd3fc;--d:.4s"></i>
+          <i style="left:28%;top:44px;--c:#86efac;--d:.6s"></i>
+          <i style="left:37%;top:49px;--c:#c4b5fd;--d:.8s"></i>
+          <i style="left:46%;top:52px;--c:#fbbf24;--d:1s"></i>
+          <i style="left:54%;top:52px;--c:#f87171;--d:1.2s"></i>
+          <i style="left:63%;top:49px;--c:#7dd3fc;--d:1.4s"></i>
+          <i style="left:72%;top:44px;--c:#fde68a;--d:1.6s"></i>
+          <i style="left:81%;top:37px;--c:#86efac;--d:1.8s"></i>
+          <i style="left:89.5%;top:28px;--c:#c4b5fd;--d:2s"></i>
+          <i style="left:97%;top:18px;--c:#f87171;--d:2.2s"></i>
+        </div>
+
+        <div class="start-grid">
+          <div class="hero">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Новогодняя математическая игра · после 7 января</p>
+            <h1 class="hero-title" id="game-title">Разряди <span>ёлку</span></h1>
+            <p class="hero-lead">Праздник позади, а ёлка всё ещё нарядная. Помоги Снеговичку аккуратно снять игрушки и сложить их в коробку! Реши 20 задач — и за каждое верное решение одна игрушка отправится в коробку. Эта игра — для тех, кто разбирает ёлку после 7 января.</p>
+
+            <div class="hero-scene" aria-hidden="true">
+              <svg viewBox="0 0 560 400" role="img" aria-label="Нарядная новогодняя ёлка, подарки и снег">
+                <defs>
+                  <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fde68a" stop-opacity=".46"/>
+                    <stop offset="55%" stop-color="#fbbf24" stop-opacity=".13"/>
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="heroGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef3c7"/>
+                    <stop offset="45%" stop-color="#fbbf24"/>
+                    <stop offset="100%" stop-color="#ea580c"/>
+                  </linearGradient>
+                  <linearGradient id="heroSnow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f8fbff"/>
+                    <stop offset="100%" stop-color="#bfdbfe"/>
+                  </linearGradient>
+                </defs>
+
+                <circle cx="280" cy="196" r="176" fill="url(#heroGlow)"/>
+
+                <g fill="#fff">
+                  <circle cx="52" cy="62" r="2" opacity=".7"/>
+                  <circle cx="118" cy="36" r="1.5" opacity=".5"/>
+                  <circle cx="206" cy="54" r="1.8" opacity=".62"/>
+                  <circle cx="392" cy="42" r="1.7" opacity=".6"/>
+                  <circle cx="468" cy="78" r="2.2" opacity=".7"/>
+                  <circle cx="516" cy="132" r="1.5" opacity=".5"/>
+                  <circle cx="76" cy="152" r="1.6" opacity=".55"/>
+                  <circle cx="30" cy="230" r="1.8" opacity=".5"/>
+                  <circle cx="530" cy="230" r="1.6" opacity=".5"/>
+                </g>
+
+                <rect x="267" y="312" width="26" height="56" rx="6" fill="#7c4a1e"/>
+                <polygon points="280,164 418,334 142,334" fill="#047857" stroke="#047857" stroke-width="18" stroke-linejoin="round"/>
+                <polygon points="280,118 390,262 170,262" fill="#059669" stroke="#059669" stroke-width="16" stroke-linejoin="round"/>
+                <polygon points="280,72 356,186 204,186" fill="#10b981" stroke="#10b981" stroke-width="14" stroke-linejoin="round"/>
+                <path d="M232 150 Q280 170 328 150" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12" opacity=".8"/>
+                <path d="M204 224 Q280 252 356 224" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 14" opacity=".8"/>
+                <path d="M178 300 Q280 336 382 300" fill="none" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 16" opacity=".8"/>
+
+                <g class="tw" style="--d:0s;color:#fde68a"><circle cx="280" cy="104" r="11" fill="currentColor" opacity=".22"/><circle cx="280" cy="104" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:.4s;color:#f87171"><circle cx="260" cy="136" r="10" fill="currentColor" opacity=".22"/><circle cx="260" cy="136" r="4.6" fill="currentColor"/></g>
+                <g class="tw" style="--d:.8s;color:#7dd3fc"><circle cx="300" cy="136" r="10" fill="currentColor" opacity=".22"/><circle cx="300" cy="136" r="4.6" fill="currentColor"/></g>
+                <g class="tw" style="--d:1.2s;color:#86efac"><circle cx="280" cy="158" r="10" fill="currentColor" opacity=".22"/><circle cx="280" cy="158" r="4.6" fill="currentColor"/></g>
+                <g class="tw" style="--d:.2s;color:#c4b5fd"><circle cx="226" cy="206" r="11" fill="currentColor" opacity=".22"/><circle cx="226" cy="206" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:.6s;color:#fde68a"><circle cx="264" cy="214" r="11" fill="currentColor" opacity=".22"/><circle cx="264" cy="214" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:1s;color:#f87171"><circle cx="302" cy="210" r="11" fill="currentColor" opacity=".22"/><circle cx="302" cy="210" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:1.4s;color:#7dd3fc"><circle cx="340" cy="202" r="11" fill="currentColor" opacity=".22"/><circle cx="340" cy="202" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:.3s;color:#86efac"><circle cx="200" cy="242" r="11" fill="currentColor" opacity=".22"/><circle cx="200" cy="242" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:.7s;color:#fdba74"><circle cx="238" cy="246" r="11" fill="currentColor" opacity=".22"/><circle cx="238" cy="246" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:1.1s;color:#fde68a"><circle cx="280" cy="248" r="11" fill="currentColor" opacity=".22"/><circle cx="280" cy="248" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:1.5s;color:#c4b5fd"><circle cx="322" cy="246" r="11" fill="currentColor" opacity=".22"/><circle cx="322" cy="246" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:.5s;color:#f87171"><circle cx="358" cy="240" r="11" fill="currentColor" opacity=".22"/><circle cx="358" cy="240" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:.9s;color:#fdba74"><circle cx="280" cy="280" r="11" fill="currentColor" opacity=".22"/><circle cx="280" cy="280" r="5" fill="currentColor"/></g>
+                <g class="tw" style="--d:.15s;color:#7dd3fc"><circle cx="186" cy="300" r="11.5" fill="currentColor" opacity=".22"/><circle cx="186" cy="300" r="5.3" fill="currentColor"/></g>
+                <g class="tw" style="--d:.55s;color:#fde68a"><circle cx="222" cy="306" r="11.5" fill="currentColor" opacity=".22"/><circle cx="222" cy="306" r="5.3" fill="currentColor"/></g>
+                <g class="tw" style="--d:.95s;color:#c4b5fd"><circle cx="258" cy="302" r="11.5" fill="currentColor" opacity=".22"/><circle cx="258" cy="302" r="5.3" fill="currentColor"/></g>
+                <g class="tw" style="--d:1.35s;color:#86efac"><circle cx="294" cy="306" r="11.5" fill="currentColor" opacity=".22"/><circle cx="294" cy="306" r="5.3" fill="currentColor"/></g>
+                <g class="tw" style="--d:.25s;color:#f87171"><circle cx="330" cy="302" r="11.5" fill="currentColor" opacity=".22"/><circle cx="330" cy="302" r="5.3" fill="currentColor"/></g>
+                <g class="tw" style="--d:.75s;color:#fde68a"><circle cx="366" cy="296" r="11.5" fill="currentColor" opacity=".22"/><circle cx="366" cy="296" r="5.3" fill="currentColor"/></g>
+
+                <g class="hero-star">
+                  <circle cx="280" cy="42" r="44" fill="#fbbf24" opacity=".2"/>
+                  <path d="M0,-23 L5.7,-7.8 L21.9,-7.1 L9.1,3 L13.5,18.6 L0,9.6 L-13.5,18.6 L-9.1,3 L-21.9,-7.1 L-5.7,-7.8 Z" transform="translate(280 42) scale(1.18)" fill="url(#heroGold)" stroke="#fef3c7" stroke-width="1.6" stroke-linejoin="round"/>
+                </g>
+
+                <g>
+                  <rect x="392" y="330" width="54" height="42" rx="7" fill="#0ea5e9"/>
+                  <rect x="392" y="330" width="54" height="13" rx="5" fill="#38bdf8"/>
+                  <rect x="416" y="330" width="7" height="42" fill="#fde68a"/>
+                  <rect x="446" y="346" width="46" height="32" rx="7" fill="#ef4444"/>
+                  <rect x="446" y="346" width="46" height="10" rx="4" fill="#f87171"/>
+                  <rect x="466" y="346" width="6" height="32" fill="#fde68a"/>
+                  <path d="M469 346 q-16 -18 -21 -3 q7 8 21 3 q16 -18 21 -3 q-7 8 -21 3z" fill="#fde68a"/>
+                  <rect x="112" y="338" width="42" height="34" rx="7" fill="#c4b5fd"/>
+                  <rect x="112" y="338" width="42" height="10" rx="4" fill="#ddd6fe"/>
+                  <rect x="131" y="338" width="6" height="34" fill="#fde68a"/>
+                </g>
+
+                <path d="M0 398 Q80 344 190 352 Q300 360 400 344 Q480 330 560 366 L560 400 L0 400 Z" fill="#bfdbfe" opacity=".45"/>
+                <path d="M0 398 Q70 364 170 368 Q300 374 430 360 Q510 354 560 388 L560 400 L0 400 Z" fill="url(#heroSnow)"/>
+                <g fill="#fff" opacity=".85">
+                  <circle cx="96" cy="204" r="3"/>
+                  <circle cx="448" cy="176" r="3.2"/>
+                  <circle cx="484" cy="262" r="2.4"/>
+                  <circle cx="64" cy="278" r="2.2"/>
+                  <circle cx="410" cy="112" r="2.4"/>
+                  <circle cx="152" cy="92" r="2"/>
+                </g>
+              </svg>
+            </div>
+
+            <ul class="hero-facts" aria-label="Что ждёт в игре">
+              <li><span aria-hidden="true">🧩</span><div><b>20 новых задач</b><small>10 тестовых, 5 письменных и 5 устных</small></div></li>
+              <li><span aria-hidden="true">📦</span><div><b>Игрушка в коробку</b><small>за решение, даже с подсказкой</small></div></li>
+              <li><span aria-hidden="true">💡</span><div><b>Подсказки и разбор</b><small>у каждой задачи есть объяснение</small></div></li>
+              <li><span aria-hidden="true">✍️</span><div><b>Разные ответы</b><small>число, выбор варианта, словесный ответ</small></div></li>
+            </ul>
+          </div>
+
+          <div class="start-card">
+            <div class="card-head">
+              <h2>Выбери уровень</h2>
+              <p>Открыты два уровня «Разряди ёлку» — лёгкий и сложный, по 20 задач и по 10 баллов за каждую. Начни с лёгкого, а потом попробуй сложный!</p>
+            </div>
+
+            <p class="switch-hint"><span aria-hidden="true">✨</span><span>До 7 января ёлку только наряжают — сыграй в первую игру <a href="index.html" data-game="decorate">«Наряди ёлку»</a>.</span></p>
+
+            <div class="level-list" id="level-list" role="group" aria-label="Уровень сложности"></div>
+
+            <label class="name-field" for="player-name">
+              <span class="name-label">Как тебя зовут? <small>необязательно</small></span>
+              <input id="player-name" name="player-name" type="text" maxlength="20" placeholder="Например, Маша" autocomplete="off" enterkeyhint="go">
+            </label>
+
+            <button id="btn-start" class="btn btn-primary btn-xl" type="button">
+              <span id="btn-start-label">Начать игру</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <div class="start-meta">
+              <div class="best-box" id="best-box" aria-live="polite"></div>
+              <button class="btn btn-ghost btn-sound" id="btn-sound-start" type="button" aria-pressed="true">
+                <span class="sound-icon" aria-hidden="true">🔊</span><span class="sound-label">Звук вкл</span>
+              </button>
+            </div>
+
+            <p class="start-note">За верное решение игрушка снимается с ёлки и улетает в коробку — даже если понадобилась подсказка или вторая попытка. Если открыть разбор, задача принесёт 3 балла, но игрушка останется на ёлке.</p>
+          </div>
+        </div>
+
+        <section class="contact-cta" aria-label="Связаться с преподавателем">
+          <div class="contact-cta-copy">
+            <span class="contact-kicker">Занятия и вопросы</span>
+            <h2>Понравилась игра? Приходите на занятия!</h2>
+            <p>Александра Викторовна Фетисова ведёт олимпиадные занятия по математике. Напишите или позвоните — подскажем, с чего начать, и разберём задачи, которые не получились.</p>
+          </div>
+          <div class="contact-cta-actions">
+            <a class="contact-btn contact-wa" href="https://wa.me/79168536944" target="_blank" rel="noopener" data-channel="whatsapp"><span aria-hidden="true">💬</span> WhatsApp</a>
+            <a class="contact-btn contact-tg" href="https://t.me/+79168536944" target="_blank" rel="noopener" data-channel="telegram"><span aria-hidden="true">✈️</span> Telegram</a>
+            <a class="contact-btn contact-mail" href="mailto:gingeralex@mail.ru" data-channel="email"><span aria-hidden="true">✉️</span> gingeralex@mail.ru</a>
+            <a class="contact-btn contact-phone" href="tel:+79168536944" data-channel="phone"><span aria-hidden="true">📞</span> +7 916 853-69-44</a>
+          </div>
+          <p class="contact-note">Александра Викторовна Фетисова · <a href="https://avfetisova.ru" target="_blank" rel="noopener">avfetisova.ru</a> · Ответы в игре проверяются автоматически.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================ ИГРА ============================= -->
+    <section id="screen-game" class="screen screen-game" aria-labelledby="task-title" hidden>
+      <div class="game-shell">
+        <header class="hud">
+          <button id="btn-home" class="icon-btn" type="button" aria-label="Выйти на главную" title="На главную">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>
+          </button>
+
+          <div class="hud-progress">
+            <div class="hud-progress-top">
+              <b id="task-pos">Задача 1 из 20</b>
+              <span class="hud-progress-note" id="progress-note">Тестовая</span>
+            </div>
+            <div class="hud-bar" id="hud-bar" aria-hidden="true"></div>
+          </div>
+
+          <div class="hud-stats">
+            <div class="hud-stat" id="score-pill" title="Баллы">
+              <span class="hud-ico" aria-hidden="true">⭐</span><b id="score-value">0</b><span class="hud-max" id="score-max">/ 200</span>
+            </div>
+            <button class="icon-btn" id="btn-sound-game" type="button" aria-label="Выключить звук" aria-pressed="true">🔊</button>
+          </div>
+        </header>
+
+        <div class="game-grid" id="game-grid">
+          <aside class="tree-panel" aria-label="Ёлка и комментарии Снеговичка">
+            <div class="tree-stage" id="tree-stage"></div>
+            <div class="tree-head">
+              <span class="tree-label">Игрушек на ёлке</span>
+              <span class="tree-count" id="tree-count">20 из 20</span>
+            </div>
+            <p class="tree-note" id="tree-note">Игрушки улетают в коробку за верные решения. Осталось снять: 20.</p>
+            <div class="snow-guide">
+              <div class="snow-avatar" id="guide-avatar" aria-hidden="true">⛄</div>
+              <div class="snow-bubble">
+                <span class="guide-name">Снеговичок</span>
+                <p id="guide-text" aria-live="polite">Привет! Помоги мне аккуратно снять игрушки с ёлки и сложить их в коробку.</p>
+              </div>
+            </div>
+          </aside>
+
+          <section class="play" id="play" aria-label="Задание">
+            <article class="task-card" id="task-card">
+              <div class="station-bar">
+                <span class="chip chip-station" id="station-chip">Задача 1 из 20</span>
+                <span class="chip chip-kind" id="kind-chip">Тестовая</span>
+                <span class="chip chip-topic" id="topic-chip"></span>
+              </div>
+              <h2 class="task-title" id="task-title" tabindex="-1"></h2>
+              <div class="task-text" id="task-heading"></div>
+              <div class="task-illustration" id="task-illustration" hidden></div>
+              <div class="task-widget" id="task-widget" hidden></div>
+              <div class="answer-fields" id="answer-fields"></div>
+              <div id="photo-host"></div>
+
+              <div class="task-actions" id="task-actions">
+                <button class="btn btn-hint" id="btn-hint" type="button" aria-controls="hint-box" aria-expanded="false">
+                  <span aria-hidden="true">💡</span> <span id="hint-label">Подсказка</span> <span class="hint-cost" id="hint-cost">−2 балла</span>
+                </button>
+                <div class="task-actions-right">
+                  <button class="btn btn-solution" id="btn-solution" type="button">Показать решение</button>
+                  <button class="btn btn-primary btn-check" id="btn-check" type="button">
+                    <span>Проверить</span><span class="btn-arrow" aria-hidden="true">✓</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hint-box" id="hint-box" role="note" hidden>
+                <span class="hint-box-ico" aria-hidden="true">💡</span>
+                <p id="hint-text"></p>
+              </div>
+            </article>
+
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
+              <div class="feedback-icon" id="feedback-icon" aria-hidden="true">✅</div>
+              <div class="feedback-body">
+                <div class="feedback-head">
+                  <b class="feedback-title" id="feedback-title">Верно!</b>
+                  <span class="points-pop" id="feedback-points">+10 баллов</span>
+                </div>
+                <div class="feedback-explain" id="feedback-explain"></div>
+                <p class="points-detail" id="feedback-breakdown" hidden></p>
+              </div>
+              <button class="btn btn-primary btn-next" id="btn-next" type="button">
+                <span id="next-label">Следующая задача</span><span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== РЕЗУЛЬТАТ ========================= -->
+    <section id="screen-result" class="screen screen-result" aria-labelledby="result-title" hidden>
+      <div class="result-shell">
+        <div class="result-card">
+          <div class="result-top">
+            <div class="result-visual">
+              <div class="result-tree" id="result-tree" aria-hidden="true"></div>
+              <p class="result-tree-caption" id="result-tree-caption"></p>
+            </div>
+
+            <div class="result-main">
+              <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> <span id="result-eyebrow">Ёлка разряжена!</span></p>
+              <h2 class="result-title" id="result-title" tabindex="-1">Ёлка разряжена!</h2>
+              <div class="stars" id="result-stars" role="img" aria-label="Оценка: 3 из 3 звёзд">
+                <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+              </div>
+              <p class="result-subtitle" id="result-subtitle"></p>
+
+              <div class="result-stats">
+                <div class="stat stat-main"><span class="stat-val" id="res-score">0</span><span class="stat-label" id="res-score-label">из 200 баллов</span></div>
+                <div class="stat"><span class="stat-val" id="res-toys">0 из 20</span><span class="stat-label" id="res-toys-label">игрушек в коробке</span></div>
+                <div class="stat"><span class="stat-val" id="res-hints">0</span><span class="stat-label">подсказок</span></div>
+                <div class="stat"><span class="stat-val" id="res-checks">0</span><span class="stat-label">проверок ответа</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="record-banner" id="result-record"></div>
+
+          <div class="result-actions">
+            <button class="btn btn-primary btn-lg" id="btn-again" type="button">
+              <span>Играть ещё раз</span><span class="btn-arrow" aria-hidden="true">↻</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="btn-change" type="button">Выбрать уровень</button>
+            <button class="btn btn-ghost btn-share" id="btn-share" type="button">Поделиться результатом</button>
+          </div>
+        </div>
+
+        <section class="contact-cta" aria-label="Связаться с преподавателем">
+          <div class="contact-cta-copy">
+            <span class="contact-kicker">Занятия и вопросы</span>
+            <h2>Хочешь решать такие задачи каждую неделю?</h2>
+            <p>Александра Викторовна Фетисова ведёт олимпиадные занятия по математике. Напишите или позвоните — подскажем, с чего начать, и разберём задачи, которые не получились.</p>
+          </div>
+          <div class="contact-cta-actions">
+            <a class="contact-btn contact-wa" href="https://wa.me/79168536944" target="_blank" rel="noopener" data-channel="whatsapp"><span aria-hidden="true">💬</span> WhatsApp</a>
+            <a class="contact-btn contact-tg" href="https://t.me/+79168536944" target="_blank" rel="noopener" data-channel="telegram"><span aria-hidden="true">✈️</span> Telegram</a>
+            <a class="contact-btn contact-mail" href="mailto:gingeralex@mail.ru" data-channel="email"><span aria-hidden="true">✉️</span> gingeralex@mail.ru</a>
+            <a class="contact-btn contact-phone" href="tel:+79168536944" data-channel="phone"><span aria-hidden="true">📞</span> +7 916 853-69-44</a>
+          </div>
+          <p class="contact-note">Александра Викторовна Фетисова · <a href="https://avfetisova.ru" target="_blank" rel="noopener">avfetisova.ru</a> · Ответы в игре проверяются автоматически.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Переход между задачами -->
+  <div class="overlay" id="station-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
+    <div class="overlay-card">
+      <div class="overlay-icon" id="overlay-icon" aria-hidden="true">📦</div>
+      <p class="overlay-eyebrow" id="overlay-eyebrow">Задача решена</p>
+      <h2 id="overlay-title">Игрушка в коробке!</h2>
+      <p id="overlay-text"></p>
+      <div class="overlay-lights" id="overlay-lights" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/photo.js"></script>
+  <script src="js/data-undecorate.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
