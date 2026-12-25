@@ -9,10 +9,9 @@
   const CONFIG = window.NY_CONFIG || {};
   const CORE = window.NYQuestCore;
   const W = window.NYWidgets;
-  const PHOTO = window.NYPhotoBlock;
 
-  if (!DATA || !CORE || !W || !PHOTO) {
-    console.error('Не загружены данные или модули игры (config.js, core.js, widgets.js, photo.js, data-*.js)');
+  if (!DATA || !CORE || !W) {
+    console.error('Не загружены данные или модули игры (config.js, core.js, widgets.js, data-*.js)');
     return;
   }
 
@@ -164,7 +163,6 @@
     taskIllustration: $('#task-illustration'),
     taskWidget: $('#task-widget'),
     answerFields: $('#answer-fields'),
-    photoHost: $('#photo-host'),
     btnHint: $('#btn-hint'),
     hintLabel: $('#hint-label'),
     hintCost: $('#hint-cost'),
@@ -844,9 +842,6 @@
 
   function renderTask() {
     if (!state.tasks || !state.tasks[state.index]) return;
-    if (state.current && state.current.photo) {
-      try { state.current.photo.revoke(); } catch (e) { /* не критично */ }
-    }
     const task = state.tasks[state.index];
     state.current = {
       task: task,
@@ -854,8 +849,7 @@
       hintUsed: false,
       done: false,
       widget: null,
-      fields: [],
-      photo: null
+      fields: []
     };
     state.lastResult = null;
 
@@ -937,19 +931,6 @@
     }
 
     renderFields(task);
-
-    // фото решения
-    el.photoHost.innerHTML = '';
-    if (task.photo) {
-      state.current.photo = PHOTO.build(task, {
-        mode: MODE,
-        gameTitle: DATA.gameTitle || '',
-        contacts: CONTACTS,
-        trackGoal: trackGoal,
-        toast: toast
-      });
-      el.photoHost.appendChild(state.current.photo.element);
-    }
 
     el.scorePill && el.scorePill.classList.remove('bump');
     updateHud();
@@ -1478,9 +1459,6 @@
         : 'Этот уровень ещё готовится — скоро откроем!');
       return;
     }
-    if (state.current && state.current.photo) {
-      try { state.current.photo.revoke(); } catch (e) { /* не критично */ }
-    }
     clearTimeout(state.overlayTimer);
     if (el.overlay) el.overlay.hidden = true;
     state.transitioning = false;
@@ -1513,9 +1491,6 @@
     state.overlayTimer = null;
     if (el.overlay) el.overlay.hidden = true;
     state.transitioning = false;
-    if (state.current && state.current.photo) {
-      try { state.current.photo.revoke(); } catch (e) { /* не критично */ }
-    }
     state.current = null;
     if (!isLevelAvailable(state.level)) state.level = firstAvailableLevel();
     renderLevels();

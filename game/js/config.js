@@ -3,8 +3,7 @@
  * Номер счётчика Яндекс.Метрики — 115710383 (счётчик avfetisova.ru).
  * Список целей, которые нужно создать в интерфейсе Метрики как «JavaScript-событие»:
  *   game_start, task_solved, task_failed, hint_used, solution_revealed,
- *   level_complete, photo_attached, photo_shared, photo_saved,
- *   result_shared, contact_click, game_switch.
+ *   level_complete, result_shared, contact_click, game_switch.
  */
 window.NY_CONFIG = {
   metrikaId: '115710383',
