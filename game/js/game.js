@@ -232,7 +232,7 @@
       s.src = 'https://mc.yandex.ru/metrika/tag.js';
       if (first && first.parentNode) first.parentNode.insertBefore(s, first);
       else document.head.appendChild(s);
-      window.ym(METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webview: true });
+      window.ym(METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webview: true, webvisor: true });
     } catch (e) { /* счётчик не критичен */ }
   }
 
