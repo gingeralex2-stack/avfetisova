@@ -1027,7 +1027,7 @@
   root.NY_GAME_DATA = {
     mode: 'decorate',
     gameTitle: 'Наряди ёлку',
-    gameSubtitle: 'до 7 января',
+    gameSubtitle: 'в любое время',
     levels: [
       {
         id: 'easy',
