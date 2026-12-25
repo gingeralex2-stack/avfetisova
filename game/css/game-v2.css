@@ -25,16 +25,12 @@
 }
 .brand-mark {
   flex: 0 0 auto;
-  width: 40px; height: 40px;
-  display: grid; place-items: center;
-  border-radius: 13px;
-  background: linear-gradient(140deg, #fef3c7, #fbbf24 50%, #fb923c);
-  color: #2a1200;
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 800;
-  line-height: 1;
-  box-shadow: 0 8px 20px rgba(251, 146, 60, .28), inset 0 1px 0 rgba(255, 255, 255, .55);
+  width: 44px; height: 44px;
+  display: block;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .28), 0 0 0 1px rgba(255, 255, 255, .22);
 }
 .brand-text { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; min-width: 0; }
 .brand-text b { font-size: .82rem; font-weight: 700; letter-spacing: .005em; color: #fff; }
@@ -848,7 +844,7 @@
 
 @media (max-width: 640px) {
   .site-top { align-items: flex-start; margin-bottom: 16px; gap: 10px; }
-  .brand-mark { width: 36px; height: 36px; border-radius: 12px; font-size: 1rem; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 11px; }
   .brand-text b { font-size: .74rem; }
   .brand-text small { display: none; }
   .game-switch { width: 100%; }
